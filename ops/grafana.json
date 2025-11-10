@@ -1,0 +1,46 @@
+{
+    "annotations": {
+        "list": []
+    },
+    "panels": [
+        {
+            "type": "graph",
+            "title": "Request Latency (Histogram avg)",
+            "targets": [
+                {
+                    "expr": "rate(app_request_latency_seconds_sum[1m]) / rate(app_request_latency_seconds_count[1m])"
+                }
+            ],
+            "gridPos": {
+                "x": 0, "y": 0, "w": 12, "h": 6
+            }
+        },
+        {
+            "type": "graph",
+            "title": "Request Rate",
+            "targets": [
+                {
+                    "expr": "rate(app_request_count_total[1m])"
+                }
+            ],
+            "gridPos": {
+                "x": 0, "y": 6, "w": 12, "h": 6
+            }
+        },
+        {
+            "type": "graph",
+            "title": "Error Rate",
+            "targets": [
+                {
+                    "expr": "rate(app_error_count_total[1m])"
+                }
+            ],
+            "gridPos": {
+                "x": 0, "y": 12, "w": 12, "h": 6
+            }
+        }
+    ],
+    "schemaVersion": 27,
+    "title": "Reliability Dashboard",
+    "version": 1
+}
